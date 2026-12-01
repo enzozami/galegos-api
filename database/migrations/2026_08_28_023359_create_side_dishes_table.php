@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('side_dishes', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('product_id')->constrained('products')->restrictOnDelete();
             $table->string('name');
             $table->decimal('price', 8, 2);
             $table->enum('status', ['active', 'inactive'])->default('active');

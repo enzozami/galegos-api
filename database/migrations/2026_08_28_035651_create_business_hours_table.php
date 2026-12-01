@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('business_hours', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('day_of_week_id')->constrained('days_of_week')->cascadeOnDelete();
+            $table->foreignId('day_of_week_id')->constrained('days_of_week')->restrictOnDelete();
             $table->time('opens_at');
             $table->time('closes_at');
             $table->boolean('is_closed')->default(false);

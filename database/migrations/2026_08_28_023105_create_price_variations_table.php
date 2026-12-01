@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('price_variations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('product_id')->constrained('products')->restrictOnDelete();
             $table->enum('size', ['small', 'medium', 'unique']);
             $table->decimal('price', 8, 2);
             $table->timestamps();
