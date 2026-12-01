@@ -4,6 +4,7 @@ namespace Gal\Models\Address;
 
 use Gal\Models\DeliveryArea\DeliveryArea;
 use Gal\Models\Order\Order;
+use Gal\Models\User\User;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
@@ -29,6 +30,11 @@ class Address extends Model
             'state' => 'string',
             'zip_code' => 'string',
         ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function deliveryArea(): BelongsTo

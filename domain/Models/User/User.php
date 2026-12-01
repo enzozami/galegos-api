@@ -4,6 +4,7 @@ namespace Gal\Models\User;
 
 use Database\Factories\UserFactory;
 use Gal\Base\Traits\HasUuidRouteKey;
+use Gal\Models\Address\Address;
 use Gal\Models\Order\Order;
 use Gal\Models\Product\Product;
 use Gal\Models\User\Enums\UserEnum;
@@ -60,5 +61,10 @@ class User extends Authenticatable
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(Address::class);
     }
 }

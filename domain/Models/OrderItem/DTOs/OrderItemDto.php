@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 final readonly class OrderItemDto
 {
     public function __construct(
-        public int $orderId,
         public int $productId,
         public int $priceVariationId,
         public int $quantity,
@@ -16,16 +15,26 @@ final readonly class OrderItemDto
         public float $unitPrice,
     ) {}
 
-    public static function fromRequest(Request $request): self
+    public static function fromArray(array $data): self
     {
         return new self(
-            orderId: (int) $request->integer('order_id'),
-            productId: (int) $request->integer('product_id'),
-            priceVariationId: (int) $request->integer('price_variation_id'),
-            quantity: (int) $request->integer('quantity'),
-            productName: (string) $request->string('product_name'),
-            size: (string) $request->string('size'),
-            unitPrice: (float) $request->float('unit_price'),
+            productId: (int) $data['product_id'],
+            priceVariationId: (int) $data['price_variation_id'],
+            quantity: (int) $data['quantity'],
+            productName: (string) $data['product_name'],
+            size: (string) $data['size'],
+            unitPrice: (float) $data['unit_price'],
         );
+    }
+
+    public function toArray(): array {
+        return [
+            'product_id' => $this->productId,
+            'price_variation_id' => $this->priceVariationId,
+            'quantity' => $this->quantity,
+            'product_name' => $this->productName,
+            'size' => $this->size,
+            'unit_price' => $this->unitPrice,
+        ];
     }
 }
